@@ -27,10 +27,6 @@ esphome:
   project:
     name: "derekseaman.irk-capture"
     version: "1.5.4"
-  on_boot:
-    priority: -10
-    then:
-      - output.turn_on: ant_gpio2  # HIGH → external antenna
 
 # IMPORTANT: Do NOT include esp32_ble:, esp32_ble_tracker:, or bluetooth_proxy: here.
 # The irk_capture component fully initializes and manages NimBLE itself.
@@ -72,17 +68,8 @@ captive_portal:
 
 mdns:
 
-# Status LED (matches board)
-status_led:
-  pin:
-    number: GPIO10
-    inverted: true
-
-# External antenna control
-output:
-  - platform: gpio
-    pin: GPIO2
-    id: ant_gpio2
+# Note: The C3 has no user-accessible LED and no RF switch.
+# It supports an external antenna only (no antenna switching needed).
 
 # Pull irk_capture external component (ESP-IDF NimBLE version)
 external_components:
@@ -137,15 +124,6 @@ switch:
       id: ble_advertising
       name: "BLE Advertising"
       restore_mode: ALWAYS_ON
-
-  - platform: template
-    name: "External Antenna"
-    optimistic: true
-    restore_mode: ALWAYS_ON
-    turn_on_action:
-      - output.turn_on: ant_gpio2   # HIGH → external antenna
-    turn_off_action:
-      - output.turn_off: ant_gpio2  # LOW → internal antenna
 
 # Buttons
 button:

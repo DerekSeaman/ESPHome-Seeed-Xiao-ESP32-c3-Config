@@ -21,15 +21,11 @@ Key sections and what they do
 
   - `name: ${device_name}` and `friendly_name: ${friendly_name}`: the base config now includes these, so device YAMLs no longer need to define the `esphome:` section — just provide the substitutions.
 
-  - `on_boot`: runs actions when the device boots. The base toggles GPIO2 output used for antenna selection (turning the external antenna on/off). If you add hardware that uses this pin, be aware of these actions.
+  **Note:** The C3 has no user-accessible LED and no RF switch. It supports an external antenna only — no antenna switching or status LED configuration is needed.
 
 - `logger`:
 
   - `level: DEBUG`, `baud_rate: 115200`, `hardware_uart: USB_CDC` — controls serial logging level and port. Change `level` to `INFO` or `WARN` on stable devices to reduce logs.
-
-- `status_led`:
-
-  - Configures the board LED pin (GPIO10, inverted). This shows device status on boot and at runtime.
 
 - `api`:
 
@@ -75,14 +71,6 @@ Key sections and what they do
 
   - `globals`: defines `_wifi_disconnects_since_boot` counter (not restored on reboot) tracked by the Wi-Fi `on_disconnect` handler.
 
-- `switch` (External Antenna)
-
-  - A template switch controls GPIO2 output to toggle internal/external antenna. The output itself is defined in the `output:` section.
-
-- `output`:
-
-  - Defines the actual GPIO2 output used for antenna selection. If you repurpose this pin, update this section and the `switch` actions accordingly.
-
 Substitutions and secrets
 
 - The base file relies on substitutions passed in by device YAMLs: commonly `device_name`, `friendly_name`, `${api_key}`, and `${ota_password}`.
@@ -109,8 +97,6 @@ How device YAMLs use the base
 Customization tips
 
 - To change board-specific settings (pins, outputs, sensors), edit the base file only if the change applies to all devices that include it. Otherwise override or extend in the device YAML.
-
-- If you need different antenna pin settings per device, remove antenna control from the base and define it per-device.
 
 - Reduce `logger` level from `DEBUG` to `INFO` in production to reduce serial noise.
 

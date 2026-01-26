@@ -7,10 +7,6 @@ esp32:
 esphome:
   name: ${device_name}
   friendly_name: ${friendly_name}
-  on_boot:
-    priority: -10
-    then:
-      - output.turn_on: ant_gpio2  # HIGH → external antenna
 
 logger:
   level: DEBUG
@@ -49,17 +45,8 @@ captive_portal:
 
 mdns:
 
-# Status LED (C3 uses GPIO10, inverted)
-status_led:
-  pin:
-    number: GPIO10
-    inverted: true
-
-# External antenna control
-output:
-  - platform: gpio
-    pin: GPIO2
-    id: ant_gpio2
+# Note: The C3 has no user-accessible LED and no RF switch.
+# It supports an external antenna only (no antenna switching needed).
 
 # BLE scanning and Bluetooth proxy for Home Assistant
 # Default Medium (28% duty cycle); user selection persists across reboots
@@ -117,17 +104,6 @@ text_sensor:
     bssid:
       name: "BSSID"
       entity_category: diagnostic
-
-# Switches
-switch:
-  - platform: template
-    name: "External Antenna"
-    optimistic: true
-    restore_mode: ALWAYS_ON
-    turn_on_action:
-      - output.turn_on: ant_gpio2   # HIGH → external antenna
-    turn_off_action:
-      - output.turn_off: ant_gpio2  # LOW → internal antenna
 
 # Buttons
 button:

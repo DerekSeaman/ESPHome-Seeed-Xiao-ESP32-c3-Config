@@ -10,7 +10,7 @@ Quick overview
 
   - `examples/` — device example YAMLs and helpers.
 
-  - `examples/common/Seeed xiao ESP32-c3 base.yaml` — shared base configuration (board, wifi, API/OTA, sensors, antenna output).
+  - `examples/common/Seeed xiao ESP32-c3 base.yaml` — shared base configuration (board, wifi, API/OTA, sensors).
 
   - `examples/common/Seeed xiao ESP32-c3 base IRK.yaml` — IRK capture variant base configuration.
 
@@ -37,9 +37,7 @@ What the base config provides:
 
 - Board & SDK: selects `esp32c3` variant and `seeed_xiao_esp32c3` board with `esp-idf` framework.
 
-- Boot actions: toggles GPIO2 used for antenna selection on boot.
-
-- Logger & status LED: configures serial log level (USB_CDC) and board LED (GPIO10) behavior.
+- Logger: configures serial log level (USB_CDC).
 
 - API & OTA: supports encrypted API (uses `${api_key}`) and OTA (uses `${ota_password}`).
 
@@ -53,7 +51,7 @@ What the base config provides:
 
 - Sensors: uptime, internal temperature, Wi‑Fi RSSI, Wi‑Fi info (BSSID, IP, SSID, MAC), Wi-Fi disconnects (since boot), and SNTP time.
 
-- Antenna control: a template switch manages the GPIO2 output defined in the base.
+**Note:** The C3 has no user-accessible LED and no RF switch. It supports an external antenna only — no antenna switching configuration is needed.
 
 ## IRK Capture Variant
 
@@ -62,7 +60,7 @@ This repository also includes an alternate configuration for capturing iPhone, A
 - **Base config**: `examples/common/Seeed xiao ESP32-c3 base IRK.yaml` — uses ESP-IDF framework with NimBLE for IRK capture
 - **Device example**: `examples/ESPHome device config C3 IRK.yaml` — minimal device configuration for IRK capture
 
-The IRK variant provides the same base features (antenna control, WiFi, sensors) but adds IRK capture functionality through the [irk-capture](https://github.com/DerekSeaman/irk-capture) external component.
+The IRK variant provides the same base features (WiFi, sensors) but adds IRK capture functionality through the [irk-capture](https://github.com/DerekSeaman/irk-capture) external component.
 
 **Device YAML example for IRK capture:**
 
@@ -113,17 +111,6 @@ This is an **ESPHome Device Builder package** designed to work seamlessly with t
 
 **Note:** The base configuration uses `!secret` references for Wi-Fi credentials, which ESPHome Builder manages automatically. You only need to provide the `api_key` and `ota_password` substitutions in your device YAML. To get fresh API and OTA keys, I suggest creating a new device in ESPHome Device Builder (using any hardware model), then replace all of the YAML with my device file but re-use the fresh API/OTA keys.
 
-## Status LED Patterns
-
-The onboard LED (GPIO10) provides visual feedback about the device state:
-
-| Pattern | Meaning |
-|---------|---------|
-| Solid ON | Everything OK - WiFi connected, API connected with active client |
-| Slow blink (~1Hz) | Warning - WiFi connected but API client not connected/subscribed |
-| Fast blink (~2-3Hz) | Error - No WiFi connection |
-| Very fast blink (~10Hz) | Critical error during boot or OTA in progress |
-
 ## ESPHome Device Page
 
 Here's what the device looks like in Home Assistant's ESPHome integration:
@@ -133,7 +120,7 @@ Here's what the device looks like in Home Assistant's ESPHome integration:
 The device page shows:
 
 - **Device info**: Board type, firmware version, and MAC address
-- **Controls**: BLE Scan Profile selector (Low/Medium/High) and External Antenna toggle switch
+- **Controls**: BLE Scan Profile selector (Low/Medium/High)
 - **Configuration**: Firmware management and OTA updates
 - **Diagnostic**: BSSID, internal temperature, IP address, MAC address, SSID, uptime, Wi-Fi disconnects (since boot), and Wi-Fi RSSI
 
@@ -146,7 +133,7 @@ Here's what the IRK capture variant looks like in Home Assistant:
 The IRK capture device page shows:
 
 - **Device info**: Board type, firmware version, and MAC address
-- **Controls**: BLE Advertising toggle, BLE Device Name input, BLE Profile selector, External Antenna toggle, and Generate New MAC button
+- **Controls**: BLE Advertising toggle, BLE Device Name input, BLE Profile selector, and Generate New MAC button
 - **Sensors**: Device MAC (paired device address), Effective MAC (current BLE advertising address), and IRK (captured Identity Resolving Key)
 - **Configuration**: Firmware management and OTA updates
 - **Diagnostic**: BSSID, internal temperature, IP address, MAC address, SSID, uptime, Wi-Fi disconnects (since boot), and Wi-Fi RSSI
