@@ -6,4 +6,3 @@ substitutions:
 
 packages:
   device: !include "common/seeed xiao ESP32-c3 base IRK.yaml"
-    
