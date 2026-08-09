@@ -1,0 +1,6 @@
+packages:
+  c3_device:
+    url: https://github.com/DerekSeaman/ESPHome-Seeed-Xiao-ESP32-c3-Config
+    ref: main
+    file: "examples/Seeed XIAO ESP32-c3 proxy.yaml"
+    refresh: always
