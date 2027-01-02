@@ -1,5 +1,8 @@
 # Seeed Studio XIAO ESP32‑C3 ESPHome Device Builder Package
 
+[![Professional Linting](https://img.shields.io/github/actions/workflow/status/DerekSeaman/ESPHome-Seeed-Xiao-ESP32-c3-Config/lint.yml?branch=main&label=Professional%20Linting&logo=github)](https://github.com/DerekSeaman/ESPHome-Seeed-Xiao-ESP32-c3-Config/actions/workflows/lint.yml)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-donate-yellow?logo=buy-me-a-coffee&logoColor=white)](https://buymeacoffee.com/vdereks)
+
 This repository contains a reusable **ESPHome Device Builder package** for the Seeed Studio XIAO ESP32‑C3 (esp32c3) boards. Several configurations are provided for you to choose from. Each configuration is covered below. The base and proxy configurations require ESPHome 2026.12.0 or newer.
 
 Quick overview
@@ -11,8 +14,6 @@ Quick overview
   - `examples/Seeed XIAO ESP32-c3 IRK.yaml` — C3 board specifics designed to be used with my IRK Capture package (see below)
 
   - `examples/Seeed XIAO ESP32-c3 proxy.yaml` — C3 base configuration with customizable Bluetooth proxy functionality
-
-  - `examples/Seeed XIAO ESP32-c3 remote.yaml` — Package definition designed to be used with a generic ESPHome Device Builder C3 device configuration. This will reference one of the above configurations and dynamically pull it in at compile time.
 
 ![Seeed XIAO ESP32-C3 PCB](docs/Seeed%20c3%20pcb.jpg)
 
@@ -28,13 +29,25 @@ This is an **ESPHome Device Builder package** designed to work seamlessly with t
 4. Click on **ESP32-C3**, then type **Seeed** in the search boards field
 5. Click **+ Select** on the **Seeed Studio XIAO ESP32C3** card
 6. Enter a device name, click **Finish Setup**
-7. Paste the contents of the C3 remote file to the bottom of your ESPHome Device Builder template [C3 Remote File](https://github.com/DerekSeaman/ESPHome-Seeed-Xiao-ESP32-c3-Config/blob/main/examples/Seeed%20XIAO%20ESP32-c3%20remote.yaml)
-8. Depending on which version you want, modify **file:** as needed (proxy, base, IRK)
+7. Copy the `packages:` section shown below the example image and paste it at the bottom of your ESPHome Device Builder configuration. The example uses the **proxy** configuration; change `proxy` to `IRK` or `base` in the `file:` line, as needed.
+8. Under `ota:`, add `encryption:` below `- platform: esphome`, and delete the `password:` line if there is one (ESPHome doesn't allow both). This encrypts OTA updates using your API encryption key. If the device is already running ESPHome, follow [Enabling Encryption on an Existing Device](https://esphome.io/components/ota/esphome/#enabling-encryption-on-an-existing-device) first, or the OTA install may be refused.
 9. Modify any other settings as needed, then install to your Seeed Studio XIAO ESP32-C3 device.
+10. After the firmware install has completed and the device has booted, go to **Settings → Devices & services** in Home Assistant, look for the discovered ESPHome device, and add it.
 
-Your configuration should look something like this, except your `ref:` should point to **main**.
+Your configuration should look something like this:
 
 ![YAML Example](docs/YAML-config.jpg)
+
+Copy and paste this `packages:` section:
+
+```yaml
+packages:
+  c3_device:
+    url: https://github.com/DerekSeaman/ESPHome-Seeed-Xiao-ESP32-c3-Config
+    ref: main
+    file: "examples/Seeed XIAO ESP32-c3 proxy.yaml"
+    refresh: always
+```
 
 ## IRK Configuration Details
 
