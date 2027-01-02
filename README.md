@@ -3,7 +3,7 @@
 [![Professional Linting](https://img.shields.io/github/actions/workflow/status/DerekSeaman/ESPHome-Seeed-Xiao-ESP32-c3-Config/lint.yml?branch=main&label=Professional%20Linting&logo=github)](https://github.com/DerekSeaman/ESPHome-Seeed-Xiao-ESP32-c3-Config/actions/workflows/lint.yml)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-donate-yellow?logo=buy-me-a-coffee&logoColor=white)](https://buymeacoffee.com/vdereks)
 
-This repository contains a reusable **ESPHome Device Builder package** for the Seeed Studio XIAO ESP32‑C3 (esp32c3) boards. Several configurations are provided for you to choose from. Each configuration is covered below. The base and proxy configurations require ESPHome 2026.12.0 or newer.
+This repository contains a reusable **ESPHome Device Builder package** for the [Seeed Studio XIAO ESP32‑C3](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) (esp32c3) boards. Several configurations are provided for you to choose from. Each configuration is covered below. The base and proxy configurations require ESPHome 2026.12.0 or newer.
 
 Quick overview
 
